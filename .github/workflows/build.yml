@@ -1,0 +1,21 @@
+name: Build
+
+# Runs only when started by hand: Actions tab > Build > Run workflow.
+on:
+  workflow_dispatch:
+
+# A new run cancels an unfinished run on the same branch.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # Installs Lean, downloads the prebuilt Mathlib and runs `lake build`.
+      - uses: leanprover/lean-action@v1

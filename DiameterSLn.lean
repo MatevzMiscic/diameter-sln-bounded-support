@@ -1,0 +1,2 @@
+import DiameterSLn.MainTheorems
+import DiameterSLn.AxiomCheck
